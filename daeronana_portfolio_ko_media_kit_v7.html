@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>대로와 나나 | 채널 포트폴리오</title>
+  <title>대로와 나나 | 여행 × AI 영상 포트폴리오</title>
   <meta name="description" content="연차 아껴 가심비 여행하는 직장인 부부, 대로와 나나 채널 포트폴리오">
   <style>
     :root {
@@ -1216,56 +1216,229 @@
       }
     }
   </style>
+  <style>
+    /* ===== AI 포트폴리오 상단 (네온 다크) ===== */
+    .x-top{--x-bg:#070b1f;--x-bg2:#0d1640;--x-n1:#22e4ff;--x-n2:#8b5cff;--x-text:#eaf2ff;--x-sub:#9fb0d8;
+      background:radial-gradient(120% 50% at 85% 0%,var(--x-bg2) 0%,var(--x-bg) 55%);color:var(--x-text);overflow:hidden}
+    .x-top a{color:inherit;text-decoration:none}
+    .x-top em{font-style:normal;background:linear-gradient(90deg,var(--x-n1),var(--x-n2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(139,92,255,.5))}
+    .x-nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,5vw,64px);background:rgba(7,11,31,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(34,228,255,.14)}
+    .x-brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .x-brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(34,228,255,.5)}
+    .x-links{display:none;gap:26px;font-size:14px;color:var(--x-sub)}
+    .x-links a:hover{color:var(--x-n1)}
+    .x-lang{display:flex;gap:2px;padding:3px;border:1px solid rgba(34,228,255,.3);border-radius:99px;font-size:12px}
+    .x-lang a{padding:4px 9px;border-radius:99px;color:var(--x-sub)}
+    .x-lang a.is-active{background:linear-gradient(90deg,var(--x-n1),var(--x-n2));color:#080812;font-weight:800}
+    .x-hero{position:relative}
+    .x-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(34,228,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(34,228,255,.08) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent);pointer-events:none}
+    .x-hero-inner{position:relative;display:flex;flex-direction:column;gap:26px;padding:22px 20px 40px;max-width:1240px;margin:0 auto}
+    .x-frame{position:relative;width:min(72%,360px);margin:0 auto;aspect-ratio:9/12;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(34,228,255,.55),0 0 28px rgba(34,228,255,.4),0 0 70px rgba(139,92,255,.35)}
+    .x-frame video{width:100%;height:100%;object-fit:cover;display:block}
+    .x-tag{position:absolute;left:10px;top:10px;font-size:11px;font-weight:600;background:rgba(0,0,0,.6);border:1px solid var(--x-n1);color:var(--x-n1);padding:4px 8px;border-radius:99px}
+    .x-rec{position:absolute;right:12px;top:14px;width:9px;height:9px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;animation:x-blink 1.4s infinite}
+    @keyframes x-blink{50%{opacity:.25}}
+    .x-eyebrow{margin:0 0 12px;font-family:"Courier New",monospace;font-weight:700;font-size:12px;letter-spacing:.16em;color:var(--x-n1);text-shadow:0 0 10px var(--x-n1)}
+    .x-top h1,.x-top h2{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.25;color:var(--x-text)}
+    .x-top h1{font-size:clamp(28px,4.6vw,56px)}
+    .x-top h2{font-size:clamp(26px,3.6vw,44px)}
+    .x-lead{margin:14px 0 0;font-size:clamp(14.5px,1.4vw,18px);line-height:1.7;color:var(--x-sub)}
+    .x-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .x-chips span{font-size:13px;font-weight:600;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(34,228,255,.28)}
+    .x-chips b{color:var(--x-n1)}
+    .x-cta{display:flex;gap:10px;margin-top:20px;max-width:460px}
+    .x-btn{flex:1;text-align:center;padding:14px 0;border-radius:14px;font-weight:800;font-size:15px;transition:transform .2s,box-shadow .2s}
+    .x-btn-main{background:linear-gradient(90deg,var(--x-n1),var(--x-n2));color:#080812!important;box-shadow:0 0 24px rgba(139,92,255,.5)}
+    .x-btn-line{border:1px solid rgba(34,228,255,.55)}
+    .x-btn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(34,228,255,.55)}
+    .x-sublinks{display:flex;gap:16px;margin-top:14px;font-size:13px;color:var(--x-sub)}
+    .x-sublinks a{border-bottom:1px solid rgba(159,176,216,.4)}
+    .x-top>section{border-top:0}
+    .x-hero,.x-pixel{padding:0}
+    /* 픽셀 띠 */
+    .x-pixel{position:relative;height:clamp(180px,26vw,320px);overflow:hidden;image-rendering:pixelated;border-top:1px solid rgba(34,228,255,.25);border-bottom:1px solid rgba(34,228,255,.25);box-shadow:0 0 30px rgba(34,228,255,.15) inset}
+    .x-world{position:absolute;inset:0;background:url("assets/ai/pixel-world.png") repeat-x 0 0/auto 100%;image-rendering:pixelated}
+    .x-ground{position:absolute;left:0;right:0;bottom:0;height:16%;image-rendering:pixelated;
+      background:linear-gradient(#78b45a 0 12%,#5a8c46 12% 19%,transparent 19%),repeating-linear-gradient(90deg,#c9a26b 0 28px,#96704a 28px 32px),#c9a26b;background-size:auto,64px 100%,auto}
+    .x-couple{position:absolute;left:50%;bottom:10%;height:34%;aspect-ratio:213/160;transform:translateX(-50%);background:url("assets/ai/pixel-couple-walk.png") 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:x-walk .5s steps(4) infinite}
+    @keyframes x-walk{to{background-position:133.333% 0}}
+    .x-place{position:absolute;left:14px;top:12px;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:rgba(7,11,31,.78);border:2px solid var(--x-n1);box-shadow:0 0 14px rgba(34,228,255,.4)}
+    .x-place b{font-size:15px}
+    .x-place span{font-family:"Courier New",monospace;font-size:11px;font-weight:700;color:var(--x-n1)}
+    .x-pixel-caption{position:absolute;right:14px;top:14px;margin:0;font-family:"Courier New",monospace;font-size:11px;font-weight:700;color:#fff;background:rgba(7,11,31,.55);padding:4px 8px;border-radius:6px;display:none}
+    /* AI 영상 */
+    .x-ai{padding:64px 0 72px}
+    .x-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+    .x-cards{display:grid;gap:18px;margin-top:32px}
+    .x-card{background:rgba(255,255,255,.04);border:1px solid rgba(34,228,255,.2);border-radius:20px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+    .x-card:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(34,228,255,.5),0 0 30px rgba(139,92,255,.35)}
+    .x-media{background:#000}
+    .x-media video{display:block;width:100%;height:100%;object-fit:cover}
+    .x-wide{aspect-ratio:16/9}
+    .x-tall{aspect-ratio:9/16;max-height:560px;margin:0 auto}
+    .x-meta{padding:16px 18px 20px}
+    .x-meta span{font-size:12px;font-weight:700;color:var(--x-n1)}
+    .x-meta h3{margin:6px 0 6px;font-size:18px;color:var(--x-text)}
+    .x-meta p{margin:0;font-size:14px;line-height:1.6;color:var(--x-sub)}
+    .x-process{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:34px}
+    .x-process i{font-style:normal;color:var(--x-n1);text-align:center;text-shadow:0 0 8px var(--x-n1)}
+    .x-process i:nth-of-type(2){display:none}
+    .x-step{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(34,228,255,.3);background:#000}
+    .x-step img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;opacity:.85}
+    .x-step b{position:absolute;left:8px;top:6px;font-family:"Courier New",monospace;color:var(--x-n1);text-shadow:0 0 8px var(--x-n1)}
+    .x-step span{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;font-size:12px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+    /* 등장 모션 */
+    .x-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .x-reveal.is-in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.x-reveal{opacity:1;transform:none;transition:none}.x-couple,.x-rec{animation:none}}
+    @media (min-width:600px){.x-process{grid-template-columns:1fr auto 1fr auto 1fr auto 1fr}.x-process i:nth-of-type(2){display:block}.x-pixel-caption{display:block}}
+    @media (min-width:900px){
+      .x-links{display:flex}
+      .x-hero-inner{flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:64px;padding:40px 64px 70px;min-height:calc(100vh - 62px)}
+      .x-frame{width:380px;margin:0;flex:none}
+      .x-hero-text{flex:1;max-width:640px}
+      .x-cards{grid-template-columns:1.6fr 1fr 1fr;align-items:start}
+      .x-wrap{padding:0 40px}
+    }
+  </style>
+  <style>
+    /* ===== 아래 섹션 전체 네온 다크 ===== */
+    :root{--sand:#0a1030;--paper:#0d1538;--cream:#070b1f;--ink:#eaf2ff;--muted:#9fb0d8;--line:rgba(34,228,255,.18);
+      --terra:#22e4ff;--terra-dark:#22e4ff;--terracotta:#8b5cff;--sage:#8b5cff;--sky:#0d1640;--shadow:0 0 30px rgba(34,228,255,.12)}
+    body{background:#070b1f;color:var(--ink)}
+    .site-shell{background:linear-gradient(180deg,#070b1f 0%,#0a0f2a 50%,#070b1f 100%)}
+    main{position:relative}
+    main::before{content:"";position:absolute;inset:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;
+      background-image:linear-gradient(rgba(34,228,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,228,255,.045) 1px,transparent 1px);background-size:28px 28px}
+    main>section{position:relative;border-top:1px solid rgba(34,228,255,.14)}
+    h1,h2,h3{color:var(--ink)}
+    .section-label,.eyebrow,.partner-list-title{font-family:"Courier New",monospace;font-weight:700;letter-spacing:.14em;color:#22e4ff;text-shadow:0 0 10px rgba(34,228,255,.7)}
+    .section-head p,.hero-subcopy,.info-card p,.offer-card p,.content-body p,.performance-card p,.metric-note,.check-list,.rank-list{color:var(--muted)}
+    .stat-card,.offer-card,.performance-card,.audience-detail-card,.insight-card,.funnel-card,.case-card,.content-card,.info-card{
+      background:rgba(255,255,255,.04)!important;border:1px solid rgba(34,228,255,.2)!important;border-radius:16px!important;box-shadow:none;transition:transform .25s,box-shadow .25s}
+    .stat-card:hover,.offer-card:hover,.performance-card:hover,.audience-detail-card:hover,.content-card:hover,.case-card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(34,228,255,.45),0 0 26px rgba(139,92,255,.3)}
+    .stat-card strong,.insight-card strong,.metric b,.rank-list b{color:#22e4ff;text-shadow:0 0 12px rgba(34,228,255,.45)}
+    .stat-card span,.metric span{color:var(--muted)}
+    .metric,.performance-meta span{background:rgba(34,228,255,.07)!important;border:1px solid rgba(34,228,255,.16);color:var(--ink)}
+    .rank-list li{border-bottom-color:rgba(34,228,255,.12)}
+    .performance-thumb,.thumb-slot,.case-media{background:#0d1640!important;border-color:rgba(34,228,255,.25)!important}
+    .funnel-step{background:linear-gradient(135deg,#22e4ff,#8b5cff)!important;color:#080812!important;box-shadow:0 0 16px rgba(139,92,255,.5)}
+    .tag{background:rgba(139,92,255,.16)!important;color:#c4b2ff!important}
+    .check-list li::before{color:#22e4ff}
+    .button.primary,a.button.primary{background:linear-gradient(90deg,#22e4ff,#8b5cff)!important;color:#080812!important;border:0!important;box-shadow:0 0 20px rgba(139,92,255,.4)}
+    .button.secondary,a.button.secondary{background:transparent!important;border:1px solid rgba(34,228,255,.5)!important;color:var(--ink)!important}
+    .button.is-disabled{opacity:.45}
+    .brand-cloud{gap:10px!important}
+    .brand-item{background:rgba(255,255,255,.94)!important;color:#2f2a24!important;border-radius:10px!important;padding:6px 10px!important}
+    .partner-list{border-color:rgba(34,228,255,.16)!important}
+    .reaction-shot{background:#0d1640!important;border-color:rgba(34,228,255,.25)!important}
+    .reaction-card{background:rgba(255,255,255,.04)!important;border:1px solid rgba(34,228,255,.2)!important;border-radius:16px!important;box-shadow:none!important}
+    .reaction-card p{color:var(--ink)}
+    .reaction-control{background:rgba(7,11,31,.7)!important;border-color:rgba(34,228,255,.5)!important}
+    .reaction-control:hover{background:#8b5cff!important;border-color:#8b5cff!important}
+    .reaction-grid{scrollbar-color:rgba(34,228,255,.5) rgba(255,255,255,.06)}
+    .contact-panel{background:radial-gradient(120% 120% at 100% 0%,#1b1660 0%,#0d1640 45%,#070b1f 100%)!important;border:1px solid rgba(34,228,255,.35)!important;border-radius:22px!important;box-shadow:0 0 40px rgba(34,228,255,.15)}
+    .contact-panel h2{color:#fff}
+    .contact-panel .button{background:linear-gradient(90deg,#22e4ff,#8b5cff)!important;color:#080812!important}
+    footer{color:var(--muted)!important;border-top:1px solid rgba(34,228,255,.14)}
+    .offer-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important}
+    .offer-card.is-ai{border-color:rgba(139,92,255,.6)!important;box-shadow:0 0 24px rgba(139,92,255,.25)}
+    .offer-card.is-ai h3{background:linear-gradient(90deg,#22e4ff,#8b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  </style>
 </head>
 <body>
   <div class="site-shell">
-    <header class="topbar">
-      <nav class="nav" aria-label="주요 메뉴">
-        <a class="brand" href="#top" aria-label="대로와 나나 홈">
-          <span class="brand-mark" aria-hidden="true">
-            <img src="assets/daeronana-logo.jpg" alt="">
-          </span>
-          <span>대로와 나나</span>
+    <div class="x-top" id="top">
+      <header class="x-nav">
+        <a class="x-brand" href="#top" aria-label="대로와 나나 홈">
+          <img src="assets/daeronana-logo.jpg" alt=""><span>대로와 나나</span>
         </a>
-        <div class="nav-links" aria-label="페이지 섹션">
-          <a class="nav-link" href="#about">소개</a>
-          <a class="nav-link" href="#contents">대표 콘텐츠</a>
-          <a class="nav-link" href="#trust">팔로워 반응</a>
-          <a class="nav-link" href="#contact">협업 문의</a>
+        <nav class="x-links" aria-label="페이지 섹션">
+          <a href="#about">소개</a>
+          <a href="#ai-video">AI 영상</a>
+          <a href="#contents">대표 콘텐츠</a>
+          <a href="#trust">팔로워 반응</a>
+          <a href="#contact">협업 문의</a>
+        </nav>
+        <div class="x-lang" aria-label="언어 선택">
+          <a class="is-active" href="daeronana_portfolio_ko_media_kit_v7.html" aria-current="page">KR</a>
+          <a href="daeronana_portfolio_en_media_kit_v7.html">EN</a>
+          <a href="daeronana_portfolio_jp_media_kit_v7.html">JP</a>
+          <a href="daeronana_portfolio_zh_media_kit_v7.html" lang="zh-Hans">中文</a>
         </div>
-        <div class="toolbar">
-          <div class="segmented" aria-label="언어 선택">
-            <a class="is-active" href="daeronana_portfolio_ko_media_kit_v7.html" aria-current="page">KR</a>
-            <a href="daeronana_portfolio_en_media_kit_v7.html">EN</a>
-            <a href="daeronana_portfolio_jp_media_kit_v7.html">JP</a>
-            <a href="daeronana_portfolio_zh_media_kit_v7.html" lang="zh-Hans">中文</a>
-          </div>
-        </div>
-      </nav>
-    </header>
+      </header>
 
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div>
-          <p class="eyebrow">TRAVEL CREATOR PORTFOLIO</p>
-          <h1 id="hero-title">대로와 나나</h1>
-          <p class="hero-copy">연차 아껴 가심비 여행하는 직장인 부부</p>
-          <p class="hero-subcopy">
-            바쁜 일상 속에서도 현실적으로 떠날 수 있는 여행을 소개합니다.
-            합리적인 예산, 따뜻한 시선, 따라 하고 싶은 커플 여행 콘텐츠로
-            여행지와 브랜드의 이야기를 자연스럽게 전합니다.
-          </p>
-          <div class="button-row">
-            <a class="button primary" href="mailto:dleogh888@naver.com">협업 문의하기</a>
-            <a class="button secondary" href="https://www.instagram.com/daero._.nana/" target="_blank" rel="noreferrer">Instagram 보기</a>
-            <a class="button secondary" href="https://blog.naver.com/dleogh888" target="_blank" rel="noreferrer">Blog 보기</a>
+      <section class="x-hero" aria-labelledby="hero-title">
+        <div class="x-grid" aria-hidden="true"></div>
+        <div class="x-hero-inner">
+          <div class="x-frame x-reveal">
+            <video src="assets/ai/hero-loop.mp4" poster="assets/ai/hero-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+            <span class="x-tag">AI VIDEO · Seedance 2.5</span><span class="x-rec" aria-hidden="true"></span>
           </div>
-        </div>
-        <div class="hero-visual" aria-label="대로와 나나 대표 사진">
-          <img class="hero-photo" src="assets/daeronana-hero-enhanced-v4.jpg" alt="오사카 도톤보리에서 포즈를 취한 대로와 나나" loading="eager">
+          <div class="x-hero-text">
+            <p class="x-eyebrow x-reveal">TRAVEL CREATOR × AI VIDEO</p>
+            <h1 id="hero-title" class="x-reveal">11.9만이 보는 여행 커플,<br><em>AI 영상도 직접 만듭니다.</em></h1>
+            <p class="x-lead x-reveal">연차 아껴 가심비 여행하는 직장인 부부 대로와 나나.<br>여행 콘텐츠를 만들어 온 감각으로 AI 영상 기획부터 제작까지 직접 다룹니다.</p>
+            <div class="x-chips x-reveal">
+              <span><b data-count="119" data-suffix="K+">119K+</b> 팔로워</span>
+              <span><b data-count="3358" data-suffix="만" data-comma>3,358만</b> 최고 조회수</span>
+              <span><b>AI</b> 영상 직접 제작</span>
+            </div>
+            <div class="x-cta x-reveal">
+              <a class="x-btn x-btn-main" href="#ai-video">AI 영상 보기</a>
+              <a class="x-btn x-btn-line" href="mailto:dleogh888@naver.com">협업 문의</a>
+            </div>
+            <div class="x-sublinks x-reveal">
+              <a href="https://www.instagram.com/daero._.nana/" target="_blank" rel="noreferrer">Instagram</a>
+              <a href="https://blog.naver.com/dleogh888" target="_blank" rel="noreferrer">Blog</a>
+            </div>
+          </div>
         </div>
       </section>
 
+      <section class="x-pixel" aria-label="픽셀 대로와 나나 여행 애니메이션">
+        <div class="x-world" data-pixel-world></div>
+        <div class="x-ground" data-pixel-ground></div>
+        <div class="x-couple" aria-hidden="true"></div>
+        <div class="x-place"><b data-pixel-place>후쿠오카</b><span data-pixel-place-en>FUKUOKA</span></div>
+        <p class="x-pixel-caption">TRAVEL LOG · 대로와 나나는 오늘도 여행 중</p>
+      </section>
+
+      <section class="x-ai" id="ai-video" aria-labelledby="ai-title">
+        <div class="x-wrap">
+          <p class="x-eyebrow x-reveal">AI VIDEO LAB</p>
+          <h2 id="ai-title" class="x-reveal">실제 얼굴로 만든 캐릭터,<br><em>장면이 바뀌어도 같은 사람.</em></h2>
+          <p class="x-lead x-reveal">대로와 나나의 실제 얼굴로 캐릭터 시트를 만들고, 기획·프롬프트·편집까지 직접 진행한 AI 영상입니다. Seedance 2.5로 제작했습니다.</p>
+
+          <div class="x-cards">
+            <article class="x-card x-reveal">
+              <div class="x-media x-wide"><video src="assets/ai/ai-01-magic-school.mp4" poster="assets/ai/ai-01-poster.jpg" controls playsinline preload="none"></video></div>
+              <div class="x-meta"><span>나나 주연 · 15초 · 16:9</span><h3>마법학교 교수의 출근길</h3><p>시대 영화 같은 필름 룩과 관찰형 카메라로, 여러 컷에서도 같은 얼굴이 이어지도록 만든 실사풍 판타지 영상</p></div>
+            </article>
+            <article class="x-card x-reveal">
+              <div class="x-media x-tall"><video src="assets/ai/ai-02-kimjeongho.mp4" poster="assets/ai/ai-02-poster.jpg" controls playsinline preload="none"></video></div>
+              <div class="x-meta"><span>대로 주연 · 15초 · 9:16 · AI 대사</span><h3>조선에서 김정호 선생님께 핸드폰 지도를</h3><p>현대 옷 그대로 조선 궁궐에 떨어진 대로. 대사와 리액션까지 넣은 짧은 코미디</p></div>
+            </article>
+            <article class="x-card x-reveal">
+              <div class="x-media x-tall"><video src="assets/ai/ai-03-joseon-voice.mp4" poster="assets/ai/ai-03-poster.jpg" controls playsinline preload="none"></video></div>
+              <div class="x-meta"><span>대로·나나 · 21초 · 9:16 · 실제 목소리</span><h3>만약 조선시대로 돌아간다면</h3><p>두 사람이 직접 녹음한 대화를 나레이션으로 얹은 다큐 스타일 영상</p></div>
+            </article>
+          </div>
+
+          <div class="x-process x-reveal" aria-label="제작 과정">
+            <div class="x-step"><img src="assets/ai/step-1-face.jpg" alt="대로 얼굴 시트" loading="lazy"><b>01</b><span>얼굴 시트</span></div>
+            <i aria-hidden="true">→</i>
+            <div class="x-step"><img src="assets/ai/step-2-outfit.jpg" alt="의상 시트" loading="lazy"><b>02</b><span>의상 시트</span></div>
+            <i aria-hidden="true">→</i>
+            <div class="x-step"><img src="assets/ai/step-3-place.jpg" alt="장소 이미지" loading="lazy"><b>03</b><span>장소</span></div>
+            <i aria-hidden="true">→</i>
+            <div class="x-step"><img src="assets/ai/ai-02-poster.jpg" alt="완성 영상 장면" loading="lazy"><b>04</b><span>완성 영상</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <main>
       <section id="about" aria-labelledby="about-title">
         <div class="section-head">
           <div>
@@ -1319,7 +1492,7 @@
         </div>
         <div class="stats-grid" aria-label="채널 성과">
           <div class="stat-card">
-            <strong>118,000+</strong>
+            <strong>119,000+</strong>
             <span>Instagram 팔로워</span>
           </div>
           <div class="stat-card">
@@ -1360,7 +1533,7 @@
         </div>
         <div class="insight-grid">
           <article class="insight-card">
-            <strong>118,000+</strong>
+            <strong>119,000+</strong>
             <span>Instagram 팔로워</span>
           </article>
           <article class="insight-card">
@@ -1657,6 +1830,15 @@
               <li>브랜드 페이지 연결</li>
             </ul>
           </article>
+          <article class="offer-card is-ai">
+            <h3>AI 영상 콘텐츠</h3>
+            <p>실제 얼굴로 만든 캐릭터로 여행지·브랜드 이야기를 실사풍 AI 영상으로 만듭니다.</p>
+            <ul class="check-list">
+              <li>Seedance 2.5 기반 실사풍 영상</li>
+              <li>대로·나나 캐릭터 일관성 유지</li>
+              <li>기획·프롬프트·편집 직접 진행</li>
+            </ul>
+          </article>
         </div>
       </section>
 
@@ -1665,7 +1847,7 @@
           <div>
             <h2 id="contact-title">브랜드와 여행자의 접점을 따뜻하게 만듭니다.</h2>
             <p>
-              브랜드 협업, 여행 캠페인, 릴스 제작, 여행지 홍보 문의를 기다립니다.
+              브랜드 협업, 여행 캠페인, 릴스·AI 영상 제작, 여행지 홍보 문의를 기다립니다.
               대로와 나나의 톤에 맞춰 자연스럽고 신뢰감 있는 콘텐츠로 제안드립니다.
             </p>
           </div>
@@ -1675,7 +1857,7 @@
     </main>
 
     <footer>
-      <span>Travel Creator Portfolio · daero._.nana</span>
+      <span>Travel × AI Creator Portfolio · daero._.nana</span>
       <span>Portfolio ver.7</span>
       <span>Contact · dleogh888@naver.com</span>
       <span>Copyright 2026 daero._.nana. All Rights Reserved.</span>
@@ -1701,6 +1883,42 @@
         });
       });
     });
+  </script>
+  <script>
+    (() => {
+      // 스크롤 등장
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.15 });
+      document.querySelectorAll("main .section-head, main .stat-card, main .offer-card, main .performance-card, main .content-card, main .case-card, main .audience-detail-card, main .contact-panel").forEach((el) => el.classList.add("x-reveal"));
+      document.querySelectorAll(".x-reveal").forEach((el) => io.observe(el));
+      // 숫자 올라가기
+      document.querySelectorAll("[data-count]").forEach((el) => {
+        const end = +el.dataset.count, suf = el.dataset.suffix || "", comma = el.hasAttribute("data-comma");
+        const fmt = (n) => (comma ? n.toLocaleString("ko-KR") : n) + suf;
+        const run = () => { const t0 = performance.now(); const tick = (t) => { const p = Math.min(1, (t - t0) / 1400); el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+        const o = new IntersectionObserver((es) => { if (es[0].isIntersecting) { run(); o.disconnect(); } }); o.observe(el);
+      });
+      // 픽셀 여행 스크롤
+      const world = document.querySelector("[data-pixel-world]"), ground = document.querySelector("[data-pixel-ground]");
+      const place = document.querySelector("[data-pixel-place]"), placeEn = document.querySelector("[data-pixel-place-en]");
+      if (!world) return;
+      const SRC_W = 3745, SRC_H = 320, IW = 2172 * 320 / 724, OV = Math.floor(IW * 0.22);
+      const names = [["후쿠오카","FUKUOKA"],["오사카","OSAKA"],["후지산","MT. FUJI"],["교토","KYOTO"],["아이슬란드","ICELAND"]];
+      const centers = names.map((_, k) => k * (IW - OV) + IW / 2);
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let last = -1;
+      const step = (t) => {
+        const h = world.clientHeight, scale = h / SRC_H, L = SRC_W * scale;
+        const bx = reduce ? 0 : (t / 1000 * 70 * scale) % L;
+        world.style.backgroundPosition = `${-bx}px 0`;
+        ground.style.backgroundPosition = `0 0, ${-(bx * 2) % 64}px 0, 0 0`;
+        const cx = (bx + world.clientWidth / 2) / scale;
+        let best = 0, bd = 1e9;
+        centers.forEach((c, k) => { const d = Math.min(Math.abs(cx - c), Math.abs(cx - c - SRC_W), Math.abs(cx - c + SRC_W)); if (d < bd) { bd = d; best = k; } });
+        if (best !== last) { place.textContent = names[best][0]; placeEn.textContent = names[best][1]; last = best; }
+        if (!reduce) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    })();
   </script>
 </body>
 </html>
