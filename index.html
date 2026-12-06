@@ -1980,5 +1980,26 @@
       sh.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
     });
   </script>
+  <script>
+  /* AI 영상: 마우스 올리면 소리 없이 미리보기, 빼면 처음으로 (소리 켜거나 직접 재생하면 그대로 둠) */
+  (function(){
+    if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.querySelectorAll('.x-cards .x-card').forEach(function(card){
+      var v=card.querySelector('video'); if(!v) return;
+      var prev=false;
+      card.addEventListener('mouseenter',function(){
+        if(!v.paused) return;
+        prev=true; v.muted=true; v.preload='auto';
+        var p=v.play(); if(p&&p.catch) p.catch(function(){prev=false;});
+      });
+      card.addEventListener('mouseleave',function(){
+        if(!prev) return;
+        prev=false; v.pause(); try{v.currentTime=0;}catch(e){} v.muted=false; v.load();
+      });
+      v.addEventListener('volumechange',function(){ if(prev && !v.muted) prev=false; });
+      v.addEventListener('click',function(){ if(prev){ prev=false; v.muted=false; setTimeout(function(){ if(v.paused) v.play(); },0); } });
+    });
+  })();
+  </script>
 </body>
 </html>
